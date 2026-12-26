@@ -27,7 +27,8 @@ readonly PKGS=(
     noto-fonts noto-fonts-cjk
     qt5-wayland qt6-wayland dconf
     gtk3 xdg-user-dirs
-    xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+    xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent
+    grim slurp wl-clip-persist bluez-utils
 )
 
 # ─── 1. Verificar pré-requisitos ─────────────────────────────
