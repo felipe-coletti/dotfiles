@@ -1,6 +1,6 @@
 # Dotfiles
 
-Minha configuração pessoal para **Arch Linux + Hyprland**, numa paleta escura e minimalista. A barra, o wallpaper, o lançador de apps, o menu de energia, as notificações, a tela de bloqueio e o indicador de volume e brilho são feitos no [Quickshell](https://quickshell.org); o terminal é o foot e o gerenciador de arquivos é o Thunar, os dois com a mesma paleta, assim como a tela de login (SDDM). Tudo segue o idioma do sistema, em 10 idiomas.
+Minha configuração pessoal para **Arch Linux + Hyprland**, numa paleta minimalista, escura ou clara. A barra, o wallpaper, o lançador de apps, o menu de energia, as notificações, a tela de bloqueio e o indicador de volume e brilho são feitos no [Quickshell](https://quickshell.org); o terminal é o foot e o gerenciador de arquivos é o Thunar, os dois com a mesma paleta, assim como a tela de login (SDDM). Tudo segue o idioma do sistema, em 10 idiomas.
 
 ![Desktop](screenshots/desktop.png)
 
@@ -39,6 +39,7 @@ O Quickshell fica no AUR, e o instalador usa o `yay` ou o `paru` para instalá-l
 | `SUPER + E` | Abrir o gerenciador de arquivos (Thunar) |
 | `SUPER + Q` | Fechar a janela (sem janela aberta: menu de energia) |
 | `SUPER + L` | Bloquear a tela |
+| `SUPER + T` | Alternar entre o tema escuro e o claro |
 | `SUPER + V` | Alternar janela flutuante |
 | `SUPER + P` | Alternar pseudo-tiling |
 | `SUPER + J` | Alternar a direção da divisão |
@@ -55,11 +56,17 @@ O Quickshell fica no AUR, e o instalador usa o `yay` ou o `paru` para instalá-l
 
 As capturas vão para a pasta de imagens do idioma do sistema (`~/Imagens` em português). As teclas de volume, brilho e mídia do teclado também funcionam, inclusive com a tela bloqueada.
 
+## Tema escuro e claro
+
+`SUPER + T` alterna entre os dois temas, e a escolha fica salva. A barra, os menus, as notificações, a tela de bloqueio, o wallpaper e os terminais abertos mudam na hora; a tela de login segue o tema escolhido na próxima vez que aparecer. O Thunar e outros apps GTK que já estiverem abertos só mudam ao reabrir.
+
+As paletas ficam em `~/.config/colors/dark.css` e `light.css`. Para trocar pelo terminal, use `~/.config/colors/theme.sh dark`, `light` ou `toggle`.
+
 ## Wallpaper
 
 Os wallpapers ficam na pasta `wallpapers/` do repositório. O instalador os copia para a pasta `Wallpapers` dentro da sua pasta de imagens (`~/Imagens/Wallpapers` em português, `~/Pictures/Wallpapers` em inglês), sem apagar os que você já tiver lá.
 
-Para usar outro wallpaper, coloque a imagem nessa pasta e troque o nome do arquivo em `~/.config/quickshell/Wallpaper.qml` (a linha `file`). Depois, reinicie o Quickshell.
+Há um wallpaper para cada tema. Para usar outro, coloque a imagem nessa pasta e troque o nome do arquivo em `~/.config/quickshell/Wallpaper.qml` (a linha `file`, que tem um nome para o tema claro e outro para o escuro). Depois, reinicie o Quickshell.
 
 ## Idiomas
 

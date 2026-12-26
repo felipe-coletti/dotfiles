@@ -1,0 +1,13 @@
+/* Paleta clara. O tema ativo é o que palette.css importa, escolhido por
+   theme.sh (SUPER + T) */
+@define-color bg #f3f3f3;
+@define-color bg_alt #e8e8e8;
+@define-color bg_hover #dcdcdc;
+
+@define-color text #1e1e1e;
+@define-color text_dim #6e6e6e;
+
+@define-color negative #c0392b;
+@define-color negative_hover #e74c3c;
+
+@define-color border #cfcfcf;

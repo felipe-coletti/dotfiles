@@ -60,7 +60,7 @@ PanelWindow {
         width: parent.width
         height: bar.shadowHeight
         gradient: Gradient {
-            GradientStop { position: 0; color: Qt.rgba(0, 0, 0, 0.4) }
+            GradientStop { position: 0; color: Theme.shadow }
             GradientStop { position: 1; color: "transparent" }
         }
     }

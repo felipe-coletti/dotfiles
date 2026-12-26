@@ -123,9 +123,11 @@ copy_config() {
         if [[ -d "$src" ]]; then
             # Sincroniza no lugar (sem apagar a pasta) para o autoreload do
             # Hyprland nunca encontrar a config ausente no meio da cópia.
-            # Ficam de fora arquivos pessoais (favoritos do Thunar/GTK)
+            # Ficam de fora arquivos pessoais (favoritos do Thunar/GTK e o
+            # tema claro/escuro escolhido, que post_install reaplica)
             rsync -a --delete \
                 --exclude "/bookmarks" \
+                --exclude "/mode" \
                 "$src/" "$dst/"
             ok "Copiado: $dir"
         else
@@ -214,7 +216,12 @@ install_sddm_theme() {
         return
     fi
 
-    sudo rsync -a --delete "$REPO_DIR/sddm/dotfiles/" /usr/share/sddm/themes/dotfiles/
+    local theme_dir=/usr/share/sddm/themes/dotfiles
+    # theme.conf.user guarda o tema claro/escuro; fica com o usuário para
+    # ~/.config/colors/theme.sh poder trocá-lo sem sudo
+    sudo rsync -a --delete --exclude "/theme.conf.user" "$REPO_DIR/sddm/dotfiles/" "$theme_dir/"
+    sudo touch "$theme_dir/theme.conf.user"
+    sudo chown "$USER" "$theme_dir/theme.conf.user"
     sudo mkdir -p /etc/sddm.conf.d
     printf '[Theme]\nCurrent=dotfiles\n' | sudo tee /etc/sddm.conf.d/theme.conf >/dev/null
 
@@ -227,17 +234,18 @@ post_install() {
 
     chmod +x "$REPO_DIR/install.sh"
 
-    # Tema GTK: no Wayland os apps leem o gsettings, não o settings.ini
+    # Tema claro ou escuro: reaplica o escolhido (o escuro, na primeira vez)
+    # na paleta, no foot, na tela de login e no tema GTK do sistema
+    if "$CONFIG_DIR/colors/theme.sh"; then
+        ok "Tema $(cat "$CONFIG_DIR/colors/mode") aplicado."
+    else
+        warn "Não foi possível aplicar o tema."
+    fi
+
+    # Fonte do GTK: no Wayland os apps leem o gsettings, não o settings.ini
     if command -v gsettings &>/dev/null; then
-        local iface="org.gnome.desktop.interface"
-        if gsettings set "$iface" gtk-theme    "Adwaita-dark" &&
-           gsettings set "$iface" color-scheme "prefer-dark" &&
-           gsettings set "$iface" icon-theme   "Papirus-Dark" &&
-           gsettings set "$iface" font-name    "JetBrainsMono Nerd Font 10"; then
-            ok "Tema GTK aplicado."
-        else
-            warn "Não foi possível aplicar o tema GTK via gsettings."
-        fi
+        gsettings set org.gnome.desktop.interface font-name "JetBrainsMono Nerd Font 10" ||
+            warn "Não foi possível aplicar a fonte do GTK via gsettings."
     fi
 
     # Aplica a config na sessão atual, se o Hyprland estiver rodando

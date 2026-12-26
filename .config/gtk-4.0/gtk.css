@@ -278,3 +278,32 @@ window.dialog scrollbar slider:hover,
 window.filechooser scrollbar slider:hover {
     background-color: @text_dim;
 }
+
+/* ─── Faixas de aviso (infobar) ──────────────────────────── */
+/* Fundo e texto da paleta; uma linha à esquerda marca o tipo e o vermelho
+   fica para os erros */
+infobar > revealer > box {
+    background-color: @bg_alt;
+    border-bottom: 1px solid @border;
+    box-shadow: inset 3px 0 @text_dim;
+    color: @text;
+}
+
+infobar.error > revealer > box {
+    box-shadow: inset 3px 0 @negative;
+}
+
+infobar label {
+    color: @text;
+}
+
+infobar button {
+    background-color: @bg;
+    border: 1px solid @border;
+    box-shadow: none;
+    color: @text;
+}
+
+infobar button:hover {
+    background-color: @bg_hover;
+}

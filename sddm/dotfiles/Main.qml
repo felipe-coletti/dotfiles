@@ -5,11 +5,14 @@ import QtQuick 2.15
 Rectangle {
     id: root
 
-    // Cores da paleta (.config/colors/palette.css)
-    readonly property color bgAlt:       "#2a2a2a"
-    readonly property color borderColor: "#3a3a3a"
-    readonly property color textColor:   "#d4d4d4"
-    readonly property color textDim:     "#808080"
+    // Cores das paletas (.config/colors/dark.css e light.css). O modo vem
+    // de theme.conf.user, que ~/.config/colors/theme.sh escreve ao trocar
+    readonly property bool light: config.mode === "light"
+    readonly property color bg:          light ? "#f3f3f3" : "#1e1e1e"
+    readonly property color bgAlt:       light ? "#e8e8e8" : "#2a2a2a"
+    readonly property color borderColor: light ? "#cfcfcf" : "#3a3a3a"
+    readonly property color textColor:   light ? "#1e1e1e" : "#d4d4d4"
+    readonly property color textDim:     light ? "#6e6e6e" : "#808080"
     readonly property color negative:    "#c0392b"
     readonly property string fontFamily: "JetBrainsMono Nerd Font"
 
@@ -51,7 +54,7 @@ Rectangle {
 
     width: 1920
     height: 1080
-    color: "#1e1e1e"
+    color: root.bg
 
     Timer {
         interval: 1000
@@ -102,6 +105,7 @@ Rectangle {
             visible: root.userCount > 1
             icon: "󰅁"
             onClicked: root.changeUser(-1)
+            color: hovered ? root.textColor : root.textDim
         }
 
         Text {
@@ -115,6 +119,7 @@ Rectangle {
             visible: root.userCount > 1
             icon: "󰅂"
             onClicked: root.changeUser(1)
+            color: hovered ? root.textColor : root.textDim
         }
     }
 
@@ -176,12 +181,14 @@ Rectangle {
             visible: sddm.canReboot
             icon: "󰜉"
             onClicked: sddm.reboot()
+            color: hovered ? root.textColor : root.textDim
         }
 
         PowerButton {
             visible: sddm.canPowerOff
             icon: "󰐥"
             onClicked: sddm.powerOff()
+            color: hovered ? root.textColor : root.textDim
         }
     }
 

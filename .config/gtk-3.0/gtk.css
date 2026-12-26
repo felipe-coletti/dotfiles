@@ -675,3 +675,39 @@ window.background > box.vertical > box.vertical:only-child > box.vertical:only-c
 window.background > box.vertical > box.vertical:only-child > box.vertical:only-child > box.vertical:only-child > box.horizontal > button.flat.image-button:hover {
     background-color: @bg_hover;
 }
+
+/* ─── Faixas de aviso (infobar) ──────────────────────────── */
+/* Como o Thunar usa o texto da paleta, o fundo também precisa vir dela:
+   o do tema do sistema deixava o texto ilegível no tema escuro. Uma linha
+   à esquerda marca o tipo; o vermelho fica para os erros */
+infobar > revealer > box,
+infobar > revealer > box:backdrop {
+    background-color: @bg_alt;
+    background-image: none;
+    border-bottom: 1px solid @border;
+    box-shadow: inset 3px 0 @text_dim;
+    color: @text;
+}
+
+infobar.error > revealer > box,
+infobar.error > revealer > box:backdrop {
+    box-shadow: inset 3px 0 @negative;
+}
+
+infobar label,
+infobar label:backdrop {
+    color: @text;
+}
+
+infobar button,
+infobar button:backdrop {
+    background-color: @bg;
+    background-image: none;
+    border: 1px solid @border;
+    box-shadow: none;
+    color: @text;
+}
+
+infobar button:hover {
+    background-color: @bg_hover;
+}

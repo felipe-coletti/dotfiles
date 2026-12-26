@@ -108,7 +108,7 @@ PanelWindow {
         radius: box.radius
         offset.y: 4
         blur: 12
-        color: Qt.rgba(0, 0, 0, 0.4)
+        color: Theme.shadow
     }
 
     Rectangle {

@@ -1,10 +1,18 @@
 -- ─── Caminhos ────────────────────────────────────────────────
 home = os.getenv("HOME")
 
+-- ─── Tema ────────────────────────────────────────────────────
+-- Claro ou escuro, salvo por ~/.config/colors/theme.sh (SUPER + T), que
+-- recarrega o Hyprland ao trocar
+local modeFile = io.open(home .. "/.config/colors/mode")
+light = modeFile ~= nil and modeFile:read("l") == "light"
+if modeFile then modeFile:close() end
+
 -- ─── Programas ───────────────────────────────────────────────
 terminal    = "foot"
 fileManager = "thunar"
 menu        = "quickshell ipc call launcher toggle"
+theme       = home .. "/.config/colors/theme.sh toggle"
 
 -- ─── Variáveis de ambiente ──────────────────────────────────
 hl.env("XCURSOR_SIZE",    "24")

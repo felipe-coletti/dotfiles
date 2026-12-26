@@ -5,10 +5,11 @@ Text {
     id: arrow
 
     property string icon
+    // A cor vem do Main.qml, que conhece o tema
+    readonly property bool hovered: mouse.containsMouse
     signal clicked()
 
     text: icon
-    color: mouse.containsMouse ? "#d4d4d4" : "#808080"
     font.family: "JetBrainsMono Nerd Font"
     font.pointSize: 18
 

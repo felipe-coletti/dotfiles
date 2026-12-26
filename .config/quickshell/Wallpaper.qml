@@ -12,8 +12,9 @@ PanelWindow {
 
     required property var modelData
 
-    // To use another wallpaper, put it in that folder and change this name
-    readonly property string file: "level-curves.png"
+    // One for each theme (SUPER + T switches). To use another wallpaper,
+    // put it in that folder and change these names
+    readonly property string file: Theme.light ? "level-curves-light.png" : "level-curves.png"
 
     screen: modelData
     anchors {

@@ -22,9 +22,11 @@ hl.config({
         -- Sombra suave em volta das janelas, mais forte na que tem foco
         shadow = {
             enabled        = true,
-            range          = 16,
+            range          = light and 20 or 16,
             render_power   = 3,
-            color          = 0x66000000,
+            -- No tema claro, um pouco mais larga, para as janelas não se
+            -- misturarem ao fundo
+            color          = light and 0x59000000 or 0x66000000,
             color_inactive = 0x33000000,
         },
 
@@ -46,7 +48,7 @@ hl.config({
         -- fundo da paleta, sem o wallpaper e o logo padrão do Hyprland
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
-        background_color        = 0xff1e1e1e,
+        background_color        = light and 0xfff3f3f3 or 0xff1e1e1e,
         -- Se o Quickshell parar com a tela bloqueada, abri-lo de novo
         -- retoma a tela de bloqueio
         allow_session_lock_restore = true,

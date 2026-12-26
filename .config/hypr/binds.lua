@@ -45,6 +45,7 @@ hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- ─── Sessão ─────────────────────────────────────────────────
 hl.bind(mod .. " + L",         hl.dsp.exec_cmd("quickshell ipc call lock lock"))
+hl.bind(mod .. " + T",         hl.dsp.exec_cmd(theme))   -- tema claro/escuro
 
 -- Salva na pasta de imagens do idioma do sistema (Imagens, Pictures…)
 local screenshot = '"$(xdg-user-dir PICTURES)/screenshot-$(date +%Y%m%d-%H%M%S).png"'
