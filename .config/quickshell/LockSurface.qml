@@ -26,7 +26,7 @@ WlSessionLockSurface {
         text: I18n.format(clock.date, I18n.t.clockAlt)
         color: Theme.text
         font.family: surface.font
-        font.pointSize: 90
+        font.pixelSize: 90
     }
 
     // In the long format of the system language
@@ -37,7 +37,7 @@ WlSessionLockSurface {
         text: clock.date.toLocaleDateString(Qt.locale(), Locale.LongFormat)
         color: Theme.textDim
         font.family: surface.font
-        font.pointSize: 20
+        font.pixelSize: 20
     }
 
     Text {
@@ -49,7 +49,7 @@ WlSessionLockSurface {
         text: name ? "󰀄  " + name : "󰀄"
         color: Theme.text
         font.family: surface.font
-        font.pointSize: 18
+        font.pixelSize: 18
     }
 
     Rectangle {
@@ -74,7 +74,7 @@ WlSessionLockSurface {
             passwordCharacter: "•"
             color: Theme.text
             font.family: surface.font
-            font.pointSize: 17
+            font.pixelSize: 17
             clip: true
             focus: true
             readOnly: surface.lock.checking
@@ -92,7 +92,7 @@ WlSessionLockSurface {
             text: "󰌾"
             color: Theme.textDim
             font.family: surface.font
-            font.pointSize: 17
+            font.pixelSize: 17
         }
     }
 

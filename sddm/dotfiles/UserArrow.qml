@@ -11,7 +11,7 @@ Text {
 
     text: icon
     font.family: "JetBrainsMono Nerd Font"
-    font.pointSize: 18
+    font.pixelSize: 18
 
     MouseArea {
         id: mouse

@@ -80,7 +80,7 @@ Rectangle {
         text: root.time(root.now)
         color: root.textColor
         font.family: root.fontFamily
-        font.pointSize: 90
+        font.pixelSize: 90
     }
 
     // Data por extenso no formato do idioma do sistema
@@ -91,7 +91,7 @@ Rectangle {
         text: root.now.toLocaleDateString(Qt.locale(), Locale.LongFormat)
         color: root.textDim
         font.family: root.fontFamily
-        font.pointSize: 20
+        font.pixelSize: 20
     }
 
     // Usuário, com as setas para trocar quando há mais de um
@@ -112,7 +112,7 @@ Rectangle {
             text: "󰀄  " + root.userName
             color: root.textColor
             font.family: root.fontFamily
-            font.pointSize: 18
+            font.pixelSize: 18
         }
 
         UserArrow {
@@ -147,7 +147,7 @@ Rectangle {
             passwordCharacter: "•"
             color: root.textColor
             font.family: root.fontFamily
-            font.pointSize: 17
+            font.pixelSize: 17
             clip: true
             focus: true
 
@@ -166,7 +166,7 @@ Rectangle {
             text: "󰌾"
             color: root.textDim
             font.family: root.fontFamily
-            font.pointSize: 17
+            font.pixelSize: 17
         }
     }
 
