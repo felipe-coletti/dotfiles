@@ -188,6 +188,21 @@ setup_user_dirs() {
 
     rm -f "$localized"
     ok "Pastas pessoais configuradas."
+
+    # Versões antigas criavam ~/Pictures/screenshots, que os atalhos nunca
+    # usaram. Vazia, ela é apagada; com arquivos, vira a pasta de capturas
+    # do idioma do sistema (a menos que essa já exista)
+    local shots old
+    shots=$("$REPO_DIR/.config/hypr/screenshot.sh" --folder)
+    for old in "$(dirname "$shots")/screenshots" "$HOME/Pictures/screenshots"; do
+        [[ -d "$old" && "$old" != "$shots" ]] || continue
+        if rmdir "$old" 2>/dev/null; then
+            ok "Removida a pasta vazia ${old#"$HOME/"}"
+        elif [[ ! -e "$shots" ]]; then
+            mv "$old" "$shots"
+            ok "Renomeada: ${old#"$HOME/"} → ${shots#"$HOME/"}"
+        fi
+    done
 }
 
 # ─── 6. Wallpapers ──────────────────────────────────────────

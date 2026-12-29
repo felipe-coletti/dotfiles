@@ -47,10 +47,11 @@ hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind(mod .. " + L",         hl.dsp.exec_cmd("quickshell ipc call lock lock"))
 hl.bind(mod .. " + T",         hl.dsp.exec_cmd(theme))   -- tema claro/escuro
 
--- Salva na pasta de imagens do idioma do sistema (Imagens, Pictures…)
-local screenshot = '"$(xdg-user-dir PICTURES)/screenshot-$(date +%Y%m%d-%H%M%S).png"'
-hl.bind(mod .. " + PRINT",           hl.dsp.exec_cmd("grim " .. screenshot))
-hl.bind(mod .. " + SHIFT + PRINT",   hl.dsp.exec_cmd("slurp | grim -g - " .. screenshot))
+-- Salva na pasta de capturas, dentro da pasta de imagens, no idioma do
+-- sistema (Imagens/Capturas de tela, Pictures/Screenshots…)
+local screenshot = home .. "/.config/hypr/screenshot.sh"
+hl.bind(mod .. " + PRINT",           hl.dsp.exec_cmd(screenshot))
+hl.bind(mod .. " + SHIFT + PRINT",   hl.dsp.exec_cmd(screenshot .. " area"))
 
 -- ─── Mídia e brilho ─────────────────────────────────────────
 local locked = { locked = true, repeating = true }

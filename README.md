@@ -54,7 +54,7 @@ O Quickshell fica no AUR, e o instalador usa o `yay` ou o `paru` para instalá-l
 | `SUPER + PRINT` | Captura da tela inteira |
 | `SUPER + SHIFT + PRINT` | Captura de uma área |
 
-As capturas vão para a pasta de imagens do idioma do sistema (`~/Imagens` em português). As teclas de volume, brilho e mídia do teclado também funcionam, inclusive com a tela bloqueada.
+As capturas vão para uma pasta de capturas dentro da pasta de imagens, as duas no idioma do sistema (`~/Imagens/Capturas de tela` em português, `~/Pictures/Screenshots` em inglês). As teclas de volume, brilho e mídia do teclado também funcionam, inclusive com a tela bloqueada.
 
 ## Tema escuro e claro
 
