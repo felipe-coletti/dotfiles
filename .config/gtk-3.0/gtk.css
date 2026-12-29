@@ -4,7 +4,9 @@
    sem foco (:backdrop), já que sem foco o tema do sistema troca as cores.
    Os diálogos que o Thunar abre (e os de outros apps GTK 3) seguem o mesmo
    estilo */
-@import url("../colors/palette.css");
+/* As cores (@bg, @text…) vêm do tema Dotfiles-dark ou Dotfiles-light, que
+   ~/.config/colors/theme.sh escreve. Assim as janelas abertas trocam de
+   cores na hora, junto com o tema */
 
 /* ─── Janela principal ───────────────────────────────────── */
 

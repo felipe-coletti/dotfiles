@@ -1,5 +1,5 @@
-/* Paleta escura (o padrão). O tema ativo é o que palette.css importa,
-   escolhido por theme.sh (SUPER + T) */
+/* Paleta escura (o padrão), usada pelo tema GTK Dotfiles-dark que theme.sh
+   escreve (SUPER + T troca para a clara) */
 @define-color bg #1e1e1e;
 @define-color bg_alt #2a2a2a;
 @define-color bg_hover #3a3a3a;

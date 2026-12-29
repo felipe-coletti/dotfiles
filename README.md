@@ -58,7 +58,7 @@ As capturas vão para uma pasta de capturas dentro da pasta de imagens, as duas 
 
 ## Tema escuro e claro
 
-`SUPER + T` alterna entre os dois temas, e a escolha fica salva. A barra, os menus, as notificações, a tela de bloqueio, o wallpaper e os terminais abertos mudam na hora; a tela de login segue o tema escolhido na próxima vez que aparecer. O Thunar e outros apps GTK que já estiverem abertos só mudam ao reabrir.
+`SUPER + T` alterna entre os dois temas, e a escolha fica salva. A barra, os menus, as notificações, a tela de bloqueio, o wallpaper e os terminais abertos mudam na hora; a tela de login segue o tema escolhido na próxima vez que aparecer. O Thunar e outros apps GTK que já estiverem abertos também.
 
 As paletas ficam em `~/.config/colors/dark.css` e `light.css`. Para trocar pelo terminal, use `~/.config/colors/theme.sh dark`, `light` ou `toggle`.
 

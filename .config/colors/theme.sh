@@ -3,9 +3,8 @@
 # Uso: theme.sh [dark|light|toggle]
 #   sem argumento: reaplica o tema salvo (ou o escuro)
 #
-# O Quickshell e o Hyprland leem o arquivo mode; o foot troca de cores na
-# hora; o GTK troca a paleta e o tema do sistema, mas as janelas que já estão
-# abertas (Thunar) só mudam ao reabrir
+# O Quickshell e o Hyprland leem o arquivo mode; o foot e os apps GTK abertos
+# (Thunar) trocam de cores na hora
 
 set -euo pipefail
 
@@ -23,9 +22,22 @@ esac
 
 printf '%s\n' "$mode" > "$STATE"
 
-# ─── Paleta do GTK (e de tudo que importa palette.css) ──────
-printf '/* Tema ativo, escrito por theme.sh: dark.css ou light.css */\n@import url("%s.css");\n' \
-    "$mode" > "$CONFIG_DIR/colors/palette.css"
+# ─── Temas GTK ──────────────────────────────────────────────
+# As regras ficam em gtk-3.0/gtk.css e gtk-4.0/gtk.css; as cores, em dois
+# temas próprios que partem do Adwaita (Dotfiles-dark e Dotfiles-light). O
+# GTK só lê o gtk.css quando um app abre, mas recarrega o tema quando o nome
+# dele muda, e aí as regras pegam as cores novas nas janelas já abertas
+readonly THEMES_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/themes"
+for variant in dark light; do
+    dir="$THEMES_DIR/Dotfiles-$variant"
+    mkdir -p "$dir/gtk-3.0" "$dir/gtk-4.0"
+    adwaita="gtk-contained.css"
+    [[ "$variant" == "dark" ]] && adwaita="gtk-contained-dark.css"
+    printf '/* Escrito por ~/.config/colors/theme.sh */\n@import url("resource:///org/gtk/libgtk/theme/Adwaita/%s");\n@import url("file://%s/colors/%s.css");\n' \
+        "$adwaita" "$CONFIG_DIR" "$variant" > "$dir/gtk-3.0/gtk.css"
+    printf '/* Escrito por ~/.config/colors/theme.sh */\n@import url("resource:///org/gtk/libgtk/theme/Default/Default-%s.css");\n@import url("file://%s/colors/%s.css");\n' \
+        "$variant" "$CONFIG_DIR" "$variant" > "$dir/gtk-4.0/gtk.css"
+done
 
 # ─── foot: as cores que ele usa ao abrir ────────────────────
 printf '# Escrito por ~/.config/colors/theme.sh\ninitial-color-theme=%s\n' \
@@ -38,9 +50,9 @@ fi
 
 # ─── Tema do sistema (GTK, apps do GNOME e ícones) ──────────
 if [[ "$mode" == "light" ]]; then
-    gtk_theme="Adwaita" prefer_dark=0 scheme="prefer-light" icons="Papirus-Light"
+    gtk_theme="Dotfiles-light" prefer_dark=0 scheme="prefer-light" icons="Papirus-Light"
 else
-    gtk_theme="Adwaita-dark" prefer_dark=1 scheme="prefer-dark" icons="Papirus-Dark"
+    gtk_theme="Dotfiles-dark" prefer_dark=1 scheme="prefer-dark" icons="Papirus-Dark"
 fi
 
 # settings.ini vale para os apps via XWayland; no Wayland, o gsettings
@@ -68,7 +80,7 @@ else
 fi
 
 # Hyprland relê o modo (cor de fundo); o portal GTK desenha a janela de
-# salvar e só lê a paleta ao iniciar
+# salvar e só lê o gtk.css ao iniciar
 if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
     hyprctl reload >/dev/null || true
 fi

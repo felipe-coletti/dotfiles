@@ -2,7 +2,9 @@
    e diálogos de apps GTK 4) no mesmo estilo do gtk-3.0/gtk.css: fundo
    escuro da paleta, linhas finas, seleção e passar o mouse em @bg_hover e
    o vermelho só para ações destrutivas */
-@import url("../colors/palette.css");
+/* As cores (@bg, @text…) vêm do tema Dotfiles-dark ou Dotfiles-light, que
+   ~/.config/colors/theme.sh escreve. Assim as janelas abertas trocam de
+   cores na hora, junto com o tema */
 
 /* ─── Janela e barra de título ───────────────────────────── */
 window.dialog,
